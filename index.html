@@ -2,9 +2,10 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><title>O transporte do Tarcísio falhou hoje?</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#C4161C"><meta name="description" content="Registro dia a dia das falhas de trem e metrô em São Paulo, com linha, estações e a notícia que comprova.">
-<link rel="canonical" href="https://tremfalhouhoje.org/"><link rel="icon" href="icone.png" type="image/png"><link rel="apple-touch-icon" href="icone.png">
-<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://tremfalhouhoje.org/"><meta property="og:title" content="O transporte do Tarcísio falhou hoje?"><meta property="og:description" content="Registro dia a dia das falhas de trem e metrô em São Paulo, com linha, estações e a notícia que comprova."><meta property="og:image" content="https://tremfalhouhoje.org/capa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://corujotec.github.io/tremfalhouhoje/"><link rel="icon" href="icone.png" type="image/png"><link rel="apple-touch-icon" href="icone.png">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://corujotec.github.io/tremfalhouhoje/"><meta property="og:title" content="O transporte do Tarcísio falhou hoje?"><meta property="og:description" content="Registro dia a dia das falhas de trem e metrô em São Paulo, com linha, estações e a notícia que comprova."><meta property="og:image" content="https://corujotec.github.io/tremfalhouhoje/capa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700&display=swap">
 <style>:root{color-scheme:light;--preto:#121014;--carvao:#26232A;--chumbo:#4B474F;--cinza:#7D766F;--osso:#E8DCC4;--osso-claro:#F3E9D3;--osso-escuro:#B9A88B;--vermelho:#C4161C;--vermelho-escuro:#7C0C12;--ferrugem:#8E3D1F;--fogo:#F0572B;--titulo:Anton,Impact,'Arial Narrow',sans-serif;--texto:Archivo,'Segoe UI',Arial,sans-serif;--tesoura:polygon(0 3%,34% 0,67% 2%,100% 0,99.4% 48%,100% 98%,62% 100%,30% 98%,.5% 100%,.8% 52%);--corte:polygon(0 1.2%,34% 0,67% 1%,100% 0,99.6% 48%,100% 99%,62% 100%,30% 99%,.3% 100%,.5% 52%)}
 *{box-sizing:border-box;margin:0;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:86px}[hidden]{display:none!important}ul,ol{padding:0;list-style:none}
@@ -116,7 +117,7 @@ const EXTERNO=!/claude|anthropic/.test(location.hostname);
 const D=s=>{const[a,m,d]=s.split('-');return new Date(a,m-1,d)},iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const soma=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)},f=(s,o)=>D(s).toLocaleDateString('pt-BR',o);
 const pl=(n,a,b)=>n+' '+(n===1?a:b),seta='<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 2h8v8M12 2L2 12"/></svg>';
-const INSTA='https://www.instagram.com/tremfalhouhoje/',SITE=EXTERNO?location.origin+location.pathname:'https://tremfalhouhoje.org/';
+const INSTA='https://www.instagram.com/tremfalhouhoje/',SITE=EXTERNO?location.origin+location.pathname:'https://corujotec.github.io/tremfalhouhoje/';
 let B,O,dia,per=30,tudo=false;
 const L=n=>B.linhas[n]||['','Não informada','#888'];
 const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
