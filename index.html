@@ -188,19 +188,19 @@ const RP=118;async function fazImagem(){const eu=++vez,d=dia,os=doDia(d),c=docum
  const faixa=(t,x,y,z,f,ang)=>{g.save();g.font=`400 ${z}px ${T}`;const w=g.measureText(t).width+z*.62,h=z*1.6,q=(m,k)=>{g.fillStyle=k;g.beginPath();g.moveTo(m,m+h*.03);g.lineTo(w-m,m);g.lineTo(w-m-w*.006,h-m);g.lineTo(m+w*.006,h-m-h*.03);g.fill()};g.translate(x,y);g.rotate(ang);q(0,'#E8DCC4');q(z*.09,f);g.fillStyle='#F3E9D3';g.textAlign='left';g.textBaseline='middle';g.fillText(t,z*.31,h/2+z*.1);g.restore();return h};
  // o cartão e a cena têm sempre o mesmo tamanho; só o tamanho das placas muda para caberem todas as linhas
  const meio=(t,y,z,c,ang)=>{g.font=`400 ${z}px ${T}`;const w=g.measureText(t).width+z*.62;return faixa(t,(W-w)/2-Math.sin(ang)*-z*.7,y-Math.sin(ang)*w/2,z,c,ang)};
- meio('O TRANSPORTE DO TARCÍSIO',44,84,'#121014',-.01);meio('FALHOU HOJE?',206,116,'#C4161C',.01);
- const cy=428,ch=456,alt=t=>g.measureText(t).actualBoundingBoxAscent;let v;papel(56,cy,968,ch,'#E8DCC4');g.fillStyle='#121014';g.textAlign='center';g.textBaseline='alphabetic';
+ meio('O TRANSPORTE DO TARCÍSIO',204,80,'#121014',-.01);meio('FALHOU HOJE?',346,102,'#C4161C',.01);
+ const cy=532,ch=422,alt=t=>g.measureText(t).actualBoundingBoxAscent;let v;papel(56,cy,968,ch,'#E8DCC4');g.fillStyle='#121014';g.textAlign='center';g.textBaseline='alphabetic';
  const dt=f(d,{weekday:'long',day:'numeric',month:'long'}).replace('-feira',''),ls=[...new Set(os.flatMap(o=>o.linhas))].sort((a,b)=>a-b);dia1=dt[0].toUpperCase()+dt.slice(1),fd=`700 38px ${X}`;g.font=fd;const a1=alt('Q');
  // tudo é medido junto e centralizado na altura do cartão
  const linha=(t,fo,a,esp)=>{g.font=fo;v+=a;g.fillText(t,W/2,v);v+=esp};
  if(os.length){const fb=`400 104px ${T}`;g.font=fb;const a2=alt('SIM');
   let z=72,rs;const mede=()=>{rs=[[]];let x=0;for(const n of ls){g.font=`400 ${z*1.12}px ${T}`;const a=Math.max(z*1.25,g.measureText(n).width+z*.5);g.font=`400 ${z*.78}px ${T}`;const b=g.measureText(L(n)[0].toUpperCase()).width+z*.56;if(x+a+b>880&&rs[rs.length-1].length){rs.push([]);x=0}rs[rs.length-1].push([n,a,b]);x+=a+b+z*.24}return rs.length*z*1.72-z*.22};
-  while(mede()>ch-84-a1-a2-78&&z>20)z-=2;
+  while(mede()>ch-56-a1-a2-78&&z>20)z-=2;
   v=cy+(ch-a1-a2-78-mede())/2;linha(dia1,fd,a1,36);linha('SIM, FALHOU.',fb,a2,42);let y=v;for(const r of rs){let x=(W-r.reduce((s,q)=>s+q[1]+q[2]+z*.24,-z*.24))/2;const h=z*1.5;for(const[n,a,b]of r){const c=L(n)[2],px=(x0,x1,k,f1,f2)=>{g.fillStyle=k;g.beginPath();g.moveTo(x0,y+f1);g.lineTo(x1,y+f2);g.lineTo(x1-2,y+h-f1);g.lineTo(x0+2,y+h-f2);g.fill()};px(x+a-2,x+a+b,c,0,2);px(x,x+a,'#121014',3,0);
    g.fillStyle='#F3E9D3';g.font=`400 ${z*1.12}px ${T}`;g.textBaseline='middle';g.fillText(n,x+a/2,y+h/2+z*.05);g.fillStyle=claro(c)?'#121014':'#F3E9D3';g.font=`400 ${z*.78}px ${T}`;g.fillText(L(n)[0].toUpperCase(),x+a+b/2,y+h/2+z*.04);x+=a+b+z*.24}y+=z*1.72}
   g.textBaseline='alphabetic'}
  else{const fb=`400 92px ${T}`;g.font=fb;const a2=alt('N');v=cy+(ch-a1*2-a2*2-104)/2;linha(dia1,fd,a1,36);linha('NENHUM REGISTRO',fb,a2,28);linha('DE FALHA',fb,a2,40);linha('Não achamos aviso nem notícia.',fd,a1,0)}
- await poeCena(890);// rodapé: faixa listrada, @ e endereço
+ await poeCena(948);// rodapé: faixa listrada, @ e endereço
  const ry=H-RP;g.fillStyle='#121014';g.fillRect(0,ry,W,RP);g.fillStyle='#E8DCC4';g.fillRect(0,ry,W,22);g.fillStyle='#C4161C';for(let x=-44;x<W;x+=48){g.beginPath();g.moveTo(x,ry+22);g.lineTo(x+24,ry+22);g.lineTo(x+44,ry);g.lineTo(x+20,ry);g.fill()}
  g.textBaseline='middle';g.textAlign='left';g.fillStyle='#F3E9D3';g.font=`400 42px ${T}`;g.fillText('@tremfalhouhoje',64,ry+73);g.textAlign='right';g.fillStyle='#B9A88B';g.font=`700 34px ${X}`;g.fillText('tremfalhouhoje.org',W-64,ry+72);
  const bl=await new Promise(r=>c.toBlob(r,'image/jpeg',.92));if(eu!==vez)return;img=bl;if($('previa').src.startsWith('blob:'))URL.revokeObjectURL($('previa').src);$('previa').src=URL.createObjectURL(bl);prontas[d]=bl;pronta()}
